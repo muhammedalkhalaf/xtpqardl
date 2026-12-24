@@ -1,24 +1,13 @@
-## xtpqardl 1.0.5
+## xtpqardl 1.0.6
 
-CRAN version: 1.0.4.
+This release adds a warning about missing values and makes the argument digits of the print method effective. Estimates do not change.
 
-### Changes
+## Test environments
 
-* DFE: one joint covariance estimator for every block (new argument `dfe_cov`, default the Koenker and Bassett (1982) iid form); estimator stored and printed.
-* `wald_test()`: Koenker-Bassett tests restrict the economic slopes only; `all = TRUE` restores the full restriction set.
-* Lags built by the time index; duplicated (id, time) rows and time gaps are errors (`allow_gaps = TRUE` keeps panels with gaps).
-* Lag selection penalises all estimated coefficients.
-* Hausman test per quantile, NA with a warning when the difference matrix is not positive definite (`hausman = "ginv"` on request); `summary()` prints it.
-* Collinear regressors and non-numeric time stop with informative errors; `log()`, `I()` and interaction terms are expanded with `model.matrix`.
-* Warnings for every covariance estimator switch, dropped panel and NA block.
-* Corrected the Koenker and Bassett (1982) reference (doi:10.2307/1912528).
-* Removed text arrows from printed output.
-* New tests pinned to hand computations.
+* Linux, R 4.5.3, R CMD check --as-cran
 
-### Test environments
+## R CMD check results
 
-* R 4.3.3 on Linux (x86_64), quantreg 6.1. No R-devel was available in the build container; the package was checked on R 4.3.3 only.
+0 errors | 0 warnings | 1 note
 
-### R CMD check results
-
-`R CMD check --as-cran --no-manual` on R 4.3.3: 0 errors, 0 warnings, 1 NOTE. The NOTE ("checking CRAN incoming feasibility": the GitHub URLs in DESCRIPTION returned HTTP 403) comes from the build container's outbound proxy; the URLs resolve in a browser.
+The note is about the incoming checks, which need Internet access to CRAN; it was not available on the test machine.

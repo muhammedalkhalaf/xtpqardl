@@ -364,6 +364,17 @@ xtpqardl <- function(formula, data, id, time, lr,
   indepvars <- prep$indepvars
   k <- length(indepvars)
 
+  ## The first rows of a panel usually have no lag or difference; missing
+  ## values after the first complete row are reported.
+  ok <- stats::complete.cases(data[unique(c(depvar, indepvars, lr))])
+  started <- stats::ave(as.numeric(ok), as.character(data[[id]]), FUN = cummax) == 1
+  n_inside <- sum(!ok & started)
+  if (n_inside > 0) {
+    warning(n_inside, " row(s) after the first complete row of their panel have missing ",
+            "values. They, and the rows whose lags need them, are not used.",
+            call. = FALSE)
+  }
+
   # Get panel information
   panels <- unique(data[[id]])
   n_panels <- length(panels)

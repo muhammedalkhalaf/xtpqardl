@@ -9,7 +9,8 @@
 \arguments{
 \item{x}{An object of class \code{"summary.xtpqardl"}.}
 
-\item{digits}{Number of significant digits to display. Default is 4.}
+\item{digits}{Number of decimals of estimates, standard errors and p-values
+in Tables 1 and 2. Default is 4.}
 
 \item{...}{Additional arguments (currently unused).}
 }

@@ -1,3 +1,8 @@
+# xtpqardl 1.0.6
+
+* A warning reports rows with missing values after the first complete row of their panel. They were left out silently; the summary showed only the total number of dropped rows, which includes the first rows without lags. The estimates do not change.
+* `print(summary(fit), digits = )`: `digits` had no effect; it now sets the decimals of Tables 1 and 2. The default output does not change.
+
 # xtpqardl 1.0.5
 
 ## Breaking changes

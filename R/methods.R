@@ -178,13 +178,18 @@ summary.xtpqardl <- function(object, ...) {
 #' Print Method for summary.xtpqardl Objects
 #'
 #' @param x An object of class \code{"summary.xtpqardl"}.
-#' @param digits Number of significant digits to display. Default is 4.
+#' @param digits Number of decimals of estimates, standard errors and p-values
+#'   in Tables 1 and 2. Default is 4.
 #' @param ... Additional arguments (currently unused).
 #'
 #' @return Invisibly returns the input object.
 #'
 #' @export
 print.summary.xtpqardl <- function(x, digits = 4, ...) {
+  if (!is.numeric(digits) || length(digits) != 1 || is.na(digits) || digits < 0) {
+    stop("'digits' must be a non-negative number")
+  }
+  fnum <- paste0("%10.", as.integer(digits), "f")
   
   cat("\n")
   cat(rep("=", 78), "\n", sep = "")
@@ -227,10 +232,10 @@ print.summary.xtpqardl <- function(x, digits = 4, ...) {
       current_tau <- row$tau
     }
     
-    est_str <- if (is.na(row$estimate)) "n/a" else sprintf("%10.4f", row$estimate)
-    se_str <- if (is.na(row$std_error)) "" else sprintf("%10.4f", row$std_error)
+    est_str <- if (is.na(row$estimate)) "n/a" else sprintf(fnum, row$estimate)
+    se_str <- if (is.na(row$std_error)) "" else sprintf(fnum, row$std_error)
     z_str <- if (is.na(row$z_value)) "" else sprintf("%10.3f", row$z_value)
-    p_str <- if (is.na(row$p_value)) "" else sprintf("%10.4f", row$p_value)
+    p_str <- if (is.na(row$p_value)) "" else sprintf(fnum, row$p_value)
     
     cat(sprintf("%14s %8.2f %12s %10s %10s %10s %s\n",
                 row$variable, row$tau, est_str, se_str, z_str, p_str, row$signif))
@@ -252,10 +257,10 @@ print.summary.xtpqardl <- function(x, digits = 4, ...) {
   for (i in seq_len(nrow(x$ect_table))) {
     row <- x$ect_table[i, ]
     
-    rho_str <- if (is.na(row$rho)) "n/a" else sprintf("%10.4f", row$rho)
-    se_str <- if (is.na(row$std_error)) "" else sprintf("%10.4f", row$std_error)
+    rho_str <- if (is.na(row$rho)) "n/a" else sprintf(fnum, row$rho)
+    se_str <- if (is.na(row$std_error)) "" else sprintf(fnum, row$std_error)
     z_str <- if (is.na(row$z_value)) "" else sprintf("%10.3f", row$z_value)
-    p_str <- if (is.na(row$p_value)) "" else sprintf("%10.4f", row$p_value)
+    p_str <- if (is.na(row$p_value)) "" else sprintf(fnum, row$p_value)
     hl_str <- if (is.na(row$halflife) || row$halflife <= 0) "Inf" else sprintf("%10.2f", row$halflife)
     
     cat(sprintf("%10.2f %12s %10s %10s %10s %10s %12s\n",

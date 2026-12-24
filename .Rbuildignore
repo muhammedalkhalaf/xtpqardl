@@ -3,3 +3,4 @@
 ^\.git$
 ^.*\.Rcheck$
 ^\.zenodo\.json$
+^data-raw$
